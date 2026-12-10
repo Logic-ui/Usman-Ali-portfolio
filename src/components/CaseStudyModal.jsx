@@ -75,10 +75,10 @@ export default function CaseStudyModal({ project, allProjects = [], onSelectProj
         </button>
 
         {/* Top Header */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.5rem' }}>
+        <div className="modal-header-badges">
           <span className="modal-category-badge">{project.badge}</span>
           {project.isActive && (
-            <span className="badge-live-pulse" style={{ marginBottom: '0.65rem' }}>
+            <span className="badge-live-pulse">
               <span className="pulse-indicator" /> Live Deployment
             </span>
           )}

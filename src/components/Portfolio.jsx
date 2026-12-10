@@ -285,19 +285,19 @@ export default function Portfolio() {
                         className="matrix-row"
                         onClick={() => setActiveModalProject(p)}
                       >
-                        <td className="matrix-title-cell">
+                        <td className="matrix-title-cell" data-label="Project">
                           <span className="matrix-idx font-mono">#{String(idx + 1).padStart(2, '0')}</span>
                           <div>
                             <strong>{p.title}</strong>
                             <span className="matrix-badge">{p.badge}</span>
                           </div>
                         </td>
-                        <td>
+                        <td data-label="Core Engine">
                           <span className="matrix-engine font-mono">
                             {p.techStack[0]}
                           </span>
                         </td>
-                        <td>
+                        <td data-label="Primary Stack">
                           <div className="matrix-tags-wrap">
                             {p.techStack.slice(0, 3).map((t, i) => (
                               <span key={i} className="matrix-tag-pill font-mono">
@@ -309,10 +309,10 @@ export default function Portfolio() {
                             )}
                           </div>
                         </td>
-                        <td className="matrix-summary-cell">
+                        <td className="matrix-summary-cell" data-label="Key Capability">
                           <p>{p.summary}</p>
                         </td>
-                        <td className="matrix-actions-cell" onClick={(e) => e.stopPropagation()}>
+                        <td className="matrix-actions-cell" data-label="Links" onClick={(e) => e.stopPropagation()}>
                           <div className="matrix-action-btns">
                             {p.demo && (
                               <a
