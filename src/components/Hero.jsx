@@ -87,24 +87,24 @@ export default function Hero() {
         <div className="hero-grid">
           {/* Left: Text & Actions */}
           <div className="hero-content">
-            <div className="status-pill-animated">
+            <div className="status-pill-animated hero-anim hero-anim-1">
               <span className="status-dot-pulse" />
               <span className="status-text">{personalInfo.status}</span>
             </div>
 
-            <p className="hero-greeting">
+            <p className="hero-greeting hero-anim hero-anim-2">
               <span className="greeting-prefix">const</span> greeting = <span className="greeting-string">"Hello, I'm"</span>;
             </p>
-            <h1 className="hero-title">
+            <h1 className="hero-title hero-anim hero-anim-2">
               Usman <span className="text-gradient shimmer-text">Ali</span>
             </h1>
 
-            <div className="hero-roles">
+            <div className="hero-roles hero-anim hero-anim-3">
               <span className="role-typed">{roleText}</span>
               <span className="typing-cursor">|</span>
             </div>
 
-            <p className="hero-bio">
+            <p className="hero-bio hero-anim hero-anim-3">
               Software Engineer with <strong>2+ years of hands-on experience</strong> in backend and full-stack
               development, specializing in <strong>FastAPI, Flask, Django</strong>, and scalable system design.
               Experienced in building data-driven applications, secure REST APIs with JWT authentication, and
@@ -112,7 +112,7 @@ export default function Hero() {
             </p>
 
             {/* Interactive Tech Chips */}
-            <div className="hero-tech-chips">
+            <div className="hero-tech-chips hero-anim hero-anim-4">
               {personalInfo.heroChips.map((chip) => (
                 <span
                   key={chip.name}
@@ -126,7 +126,7 @@ export default function Hero() {
             </div>
 
             {/* Magnetic Call to Actions */}
-            <div className="hero-ctas">
+            <div className="hero-ctas hero-anim hero-anim-5">
               <MagneticButton strength={20}>
                 <a
                   href="#portfolio"
@@ -163,7 +163,7 @@ export default function Hero() {
             </div>
 
             {/* Social Links */}
-            <div className="hero-socials">
+            <div className="hero-socials hero-anim hero-anim-6">
               <span className="social-label">Find Me Online:</span>
               <MagneticButton strength={15}>
                 <a
@@ -222,10 +222,11 @@ export default function Hero() {
           </div>
 
           {/* Right: 3D Tilt Profile Card & Harmonic Floating Badges */}
-          <div className="hero-visual">
+          <div className="hero-visual hero-anim hero-anim-3">
             <TiltCard maxTilt={10} scale={1.02} className="profile-tilt-card">
               <div className="profile-card-wrapper">
                 <div className="profile-glow-ring" />
+                <div className="profile-orbital-ring" aria-hidden="true" />
 
                 {/* Floating Orbiting Tech Badges */}
                 <div className="floating-pill pill-python">
