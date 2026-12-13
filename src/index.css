@@ -7156,26 +7156,36 @@ img {
 
 .github-profile-topbar {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1.15rem;
   padding-bottom: 1.25rem;
   border-bottom: 1px solid var(--border-color);
   min-width: 0;
+  max-width: 100%;
 }
 
 .github-identity {
   display: flex;
-  align-items: center;
-  gap: 1rem;
+  flex-direction: column;
+  gap: 0.7rem;
   min-width: 0;
-  flex: 1;
+  max-width: 100%;
+  flex: 1 1 360px;
+}
+
+.github-identity-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .github-avatar {
-  width: 56px;
-  height: 56px;
+  width: 52px;
+  height: 52px;
   border-radius: var(--radius-full);
   border: 2px solid rgba(6, 182, 212, 0.55);
   box-shadow: 0 0 18px rgba(6, 182, 212, 0.25);
@@ -7183,17 +7193,13 @@ img {
   flex-shrink: 0;
 }
 
-.github-identity-meta {
-  min-width: 0;
-  flex: 1;
-}
-
 .github-handle-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-bottom: 0.3rem;
+  gap: 0.45rem 0.6rem;
+  min-width: 0;
+  flex: 1;
 }
 
 .github-display-name {
@@ -7201,6 +7207,7 @@ img {
   font-size: 1.2rem;
   font-weight: 800;
   color: var(--text-main);
+  line-height: 1.25;
 }
 
 .github-handle-pill {
@@ -7214,6 +7221,7 @@ img {
   border: 1px solid rgba(6, 182, 212, 0.28);
   padding: 0.2rem 0.6rem;
   border-radius: var(--radius-full);
+  white-space: nowrap;
 }
 
 .github-handle-pill:hover {
@@ -7222,10 +7230,13 @@ img {
 }
 
 .github-bio-line {
-  font-size: 0.86rem;
+  width: 100%;
+  font-size: 0.88rem;
   color: var(--text-muted);
-  line-height: 1.45;
+  line-height: 1.55;
   overflow-wrap: break-word;
+  word-break: break-word;
+  margin: 0;
 }
 
 .github-sync-controls {
@@ -7989,8 +8000,35 @@ img {
     border-radius: var(--radius-lg);
   }
 
+  .github-profile-topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.9rem;
+    padding-bottom: 1rem;
+  }
+
+  .github-identity {
+    flex: none;
+    width: 100%;
+  }
+
+  .github-sync-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
   .github-heatmap-panel {
     padding: 1rem 0.85rem;
+  }
+
+  .heatmap-header-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+  }
+
+  .heatmap-year-tabs {
+    width: 100%;
   }
 
   .heatmap-scroll-hint {
@@ -7999,6 +8037,11 @@ img {
 
   .github-repos-grid {
     grid-template-columns: 1fr;
+  }
+
+  .repos-search-wrap {
+    flex: 1 1 100%;
+    width: 100%;
   }
 
   .repos-filter-actions {
@@ -8016,6 +8059,19 @@ img {
   .github-dashboard-card {
     padding: 1rem 0.85rem;
     gap: 1.15rem;
+  }
+
+  .github-identity-head {
+    gap: 0.75rem;
+  }
+
+  .github-display-name {
+    font-size: 1.08rem;
+  }
+
+  .github-bio-line {
+    font-size: 0.84rem;
+    line-height: 1.5;
   }
 
   .github-metrics-grid {
@@ -8042,8 +8098,28 @@ img {
   }
 
   .github-avatar {
-    width: 46px;
-    height: 46px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .heatmap-year-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .heatmap-year-btn {
+    justify-content: center;
+  }
+
+  .repos-explorer-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .repos-explorer-header .btn-modern {
+    width: 100%;
+    justify-content: center;
   }
 
   .repo-card {
@@ -8051,8 +8127,31 @@ img {
   }
 }
 
+@media (max-width: 440px) {
+  .repos-filter-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .repo-live-filter-btn,
+  .repo-sort-select {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 @media (max-width: 380px) {
   .github-metrics-grid {
     grid-template-columns: 1fr;
+  }
+
+  .github-sync-controls {
+    gap: 0.45rem;
+  }
+
+  .github-sync-pill,
+  .github-refresh-btn {
+    flex: 1 1 auto;
+    justify-content: center;
   }
 }

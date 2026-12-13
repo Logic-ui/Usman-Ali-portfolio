@@ -333,13 +333,13 @@ export default function GitHubActivity() {
           {/* Top Bar: Identity + Live Sync Status */}
           <div className="github-profile-topbar">
             <div className="github-identity">
-              <img
-                src={profile.avatar_url || '/images/Usman.jpg'}
-                alt={profile.name || GITHUB_USERNAME}
-                className="github-avatar"
-                loading="lazy"
-              />
-              <div className="github-identity-meta">
+              <div className="github-identity-head">
+                <img
+                  src={profile.avatar_url || '/images/Usman.jpg'}
+                  alt={profile.name || GITHUB_USERNAME}
+                  className="github-avatar"
+                  loading="lazy"
+                />
                 <div className="github-handle-row">
                   <span className="github-display-name">{profile.name || 'Usman Ali'}</span>
                   <a
@@ -352,8 +352,8 @@ export default function GitHubActivity() {
                     @{profile.login || GITHUB_USERNAME} <ExternalLink size={12} />
                   </a>
                 </div>
-                <p className="github-bio-line">{profile.bio}</p>
               </div>
+              <p className="github-bio-line">{profile.bio}</p>
             </div>
 
             <div className="github-sync-controls">
