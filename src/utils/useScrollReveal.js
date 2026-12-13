@@ -36,7 +36,7 @@ export function useScrollReveal() {
 
     const observeElements = () => {
       const targets = document.querySelectorAll(
-        '.reveal-on-scroll, .section-header, .stat-item, .exp-item, .skill-category-card, .project-card-tilt-wrap, .contact-info-card, .contact-form-card, .gauges-card, .spotlight-showcase-container'
+        '.reveal-on-scroll, .section-header, .stat-item, .exp-item, .skill-category-card, .project-card-tilt-wrap, .github-dashboard-card, .repo-card-tilt, .contact-info-card, .contact-form-card, .gauges-card, .spotlight-showcase-container'
       );
       targets.forEach((el) => {
         if (!el.classList.contains('revealed')) {

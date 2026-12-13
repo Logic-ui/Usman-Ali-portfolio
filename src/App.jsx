@@ -9,6 +9,7 @@ import About from './components/About';
 import Experience from './components/Experience';
 import Skills from './components/Skills';
 import Portfolio from './components/Portfolio';
+import GitHubActivity from './components/GitHubActivity';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
@@ -49,6 +50,7 @@ export default function App() {
         <Experience />
         <Skills />
         <Portfolio />
+        <GitHubActivity />
         <Contact />
       </main>
 

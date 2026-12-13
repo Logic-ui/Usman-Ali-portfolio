@@ -7126,3 +7126,933 @@ img {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   8. GitHub Contributions Heatmap & All Repositories Explorer (#github)
+   ========================================================================== */
+
+@media (max-width: 1200px) and (min-width: 1025px) {
+  .nav-link {
+    padding: 0.4rem 0.72rem;
+    font-size: 0.84rem;
+  }
+}
+
+.github-dashboard-card {
+  border-radius: var(--radius-xl);
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  padding: 1.75rem;
+  margin-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.github-profile-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+  min-width: 0;
+}
+
+.github-identity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.github-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  border: 2px solid rgba(6, 182, 212, 0.55);
+  box-shadow: 0 0 18px rgba(6, 182, 212, 0.25);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.github-identity-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.github-handle-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.3rem;
+}
+
+.github-display-name {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.github-handle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.28);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+}
+
+.github-handle-pill:hover {
+  background: rgba(6, 182, 212, 0.2);
+  border-color: var(--accent-cyan);
+}
+
+.github-bio-line {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
+.github-sync-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.github-sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.32rem 0.72rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+}
+
+.github-sync-pill .sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-amber);
+}
+
+.github-sync-pill.live {
+  color: var(--accent-emerald);
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.32);
+}
+
+.github-sync-pill.live .sync-dot {
+  background: var(--accent-emerald);
+  box-shadow: 0 0 8px var(--accent-emerald);
+}
+
+.github-sync-pill.snapshot {
+  color: var(--accent-cyan);
+  background: rgba(6, 182, 212, 0.08);
+  border-color: rgba(6, 182, 212, 0.28);
+}
+
+.github-sync-pill.snapshot .sync-dot {
+  background: var(--accent-cyan);
+}
+
+.github-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.34rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  transition: var(--transition);
+}
+
+.github-refresh-btn:hover:not(:disabled) {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  background: rgba(6, 182, 212, 0.1);
+}
+
+/* 4-Metric Telemetry Strip */
+.github-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.github-metric-box {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  min-width: 0;
+  transition: var(--transition);
+}
+
+.github-metric-box:hover {
+  border-color: rgba(6, 182, 212, 0.38);
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+.metric-icon-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.metric-icon-badge.cyan {
+  background: rgba(6, 182, 212, 0.14);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+.metric-icon-badge.indigo {
+  background: rgba(99, 102, 241, 0.14);
+  color: var(--accent-indigo);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.metric-icon-badge.emerald {
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--accent-emerald);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.metric-icon-badge.amber {
+  background: rgba(245, 158, 11, 0.14);
+  color: var(--accent-amber);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.metric-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.metric-value {
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text-main);
+}
+
+.metric-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.metric-sub {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+}
+
+/* Contribution Heatmap Panel */
+.github-heatmap-panel {
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  background: rgba(3, 7, 18, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.heatmap-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.heatmap-title-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.heatmap-title-group svg {
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.heatmap-heading {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.2rem;
+}
+
+.heatmap-period-label {
+  color: var(--accent-cyan);
+  font-weight: 600;
+}
+
+.heatmap-subinfo {
+  font-size: 0.74rem;
+  color: var(--text-dim);
+  min-height: 1.1rem;
+}
+
+.heatmap-year-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.heatmap-year-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.32rem 0.72rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.heatmap-year-btn:hover {
+  color: var(--text-main);
+  border-color: rgba(6, 182, 212, 0.4);
+}
+
+.heatmap-year-btn.active {
+  background: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  color: #020617;
+  box-shadow: 0 3px 12px rgba(6, 182, 212, 0.32);
+}
+
+.heatmap-year-btn .year-count {
+  font-size: 0.66rem;
+  opacity: 0.85;
+}
+
+.heatmap-scroll-hint {
+  display: none;
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  margin-bottom: 0.45rem;
+}
+
+.heatmap-scroll-container {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.4rem;
+}
+
+.heatmap-calendar-inner {
+  width: max-content;
+  min-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.heatmap-months-row {
+  display: grid;
+  gap: 3px;
+  font-size: 0.66rem;
+  color: var(--text-dim);
+  align-items: center;
+}
+
+.heatmap-month-cell {
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.heatmap-grid-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.heatmap-weekdays-col {
+  display: grid;
+  grid-template-rows: repeat(7, 13px);
+  gap: 3px;
+  width: 24px;
+  flex-shrink: 0;
+  font-size: 0.62rem;
+  color: var(--text-dim);
+  line-height: 13px;
+}
+
+.heatmap-weeks-grid {
+  display: flex;
+  gap: 3px;
+}
+
+.heatmap-week-col {
+  display: grid;
+  grid-template-rows: repeat(7, 13px);
+  gap: 3px;
+}
+
+.heatmap-day-cell {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  padding: 0;
+}
+
+.heatmap-day-cell:not(.level-out):not(.legend-box):hover {
+  transform: scale(1.28);
+  z-index: 2;
+  box-shadow: 0 0 8px rgba(6, 182, 212, 0.6);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.heatmap-day-cell.level-out {
+  background: transparent;
+  border-color: transparent;
+  cursor: default;
+}
+
+.heatmap-day-cell.level-0 {
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.heatmap-day-cell.level-1 {
+  background: rgba(6, 182, 212, 0.32);
+  border-color: rgba(6, 182, 212, 0.38);
+}
+
+.heatmap-day-cell.level-2 {
+  background: rgba(6, 182, 212, 0.56);
+  border-color: rgba(34, 211, 238, 0.55);
+}
+
+.heatmap-day-cell.level-3 {
+  background: rgba(16, 185, 129, 0.78);
+  border-color: rgba(52, 211, 153, 0.75);
+}
+
+.heatmap-day-cell.level-4 {
+  background: #22d3ee;
+  border-color: #a5f3fc;
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.5);
+}
+
+.heatmap-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.heatmap-streak-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.heatmap-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  color: var(--text-dim);
+}
+
+.heatmap-day-cell.legend-box {
+  cursor: default;
+  width: 11px;
+  height: 11px;
+}
+
+/* Language Distribution Bar */
+.github-languages-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.languages-header {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+}
+
+.languages-progress-track {
+  display: flex;
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+  gap: 2px;
+}
+
+.languages-progress-segment {
+  height: 100%;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.languages-progress-segment:hover {
+  opacity: 0.85;
+}
+
+.languages-legend-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.lang-legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-color);
+  padding: 0.24rem 0.6rem;
+  border-radius: var(--radius-full);
+  transition: var(--transition);
+}
+
+.lang-legend-chip:hover,
+.lang-legend-chip.active {
+  color: var(--text-main);
+  border-color: var(--accent-cyan);
+  background: rgba(6, 182, 212, 0.12);
+}
+
+.lang-color-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.lang-color-dot.sm {
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+}
+
+.lang-count {
+  color: var(--text-dim);
+  font-size: 0.68rem;
+}
+
+/* All Repositories Explorer */
+.github-repos-explorer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.repos-explorer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.repos-explorer-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.repos-count-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-full);
+  background: rgba(6, 182, 212, 0.14);
+  border: 1px solid rgba(6, 182, 212, 0.35);
+  color: var(--accent-cyan);
+}
+
+.repos-explorer-sub {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.repos-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.repos-search-wrap {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.repos-filter-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.repo-live-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.58rem 0.95rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.repo-live-filter-btn:hover {
+  border-color: var(--accent-emerald);
+  color: var(--text-main);
+}
+
+.repo-live-filter-btn.active {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.5);
+  color: var(--accent-emerald);
+}
+
+.repo-sort-select {
+  padding: 0.58rem 0.9rem;
+  border-radius: var(--radius-full);
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  font-size: 0.76rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.repo-sort-select:focus {
+  border-color: var(--accent-cyan);
+}
+
+.repos-lang-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.github-repos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  width: 100%;
+}
+
+.repo-card-tilt {
+  height: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.repo-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.2rem 1.25rem;
+  border-radius: var(--radius-lg);
+  background: rgba(15, 23, 42, 0.74);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.28s ease,
+              box-shadow 0.28s ease;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.repo-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(6, 182, 212, 0.48);
+  box-shadow: var(--shadow-md), 0 0 24px rgba(6, 182, 212, 0.16);
+}
+
+.repo-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.repo-name-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.repo-name-row svg {
+  margin-top: 3px;
+}
+
+.repo-name-link {
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.repo-name-link:hover {
+  color: var(--accent-cyan);
+}
+
+.repo-desc {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  flex-grow: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.repo-meta-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+.repo-lang-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.repo-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.repo-updated-pill {
+  margin-left: auto;
+  color: var(--text-dim);
+}
+
+.repo-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.repo-card-actions .btn-link-action {
+  flex: 1;
+  justify-content: center;
+}
+
+/* Light Mode Overrides for GitHub Section */
+[data-theme='light'] .github-dashboard-card,
+[data-theme='light'] .repo-card {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(15, 23, 42, 0.09);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+[data-theme='light'] .github-metric-box,
+[data-theme='light'] .github-sync-pill,
+[data-theme='light'] .github-refresh-btn,
+[data-theme='light'] .heatmap-year-btn,
+[data-theme='light'] .lang-legend-chip,
+[data-theme='light'] .repo-live-filter-btn {
+  background: rgba(15, 23, 42, 0.035);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+[data-theme='light'] .heatmap-year-btn.active {
+  background: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  color: #ffffff;
+}
+
+[data-theme='light'] .github-heatmap-panel {
+  background: rgba(241, 245, 249, 0.85);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme='light'] .heatmap-day-cell.level-0 {
+  background: rgba(15, 23, 42, 0.08);
+  border-color: rgba(15, 23, 42, 0.05);
+}
+
+[data-theme='light'] .repo-sort-select {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+
+[data-theme='light'] .repo-card-actions {
+  border-top-color: rgba(15, 23, 42, 0.08);
+}
+
+/* Responsive Breakpoints for GitHub Section */
+@media (max-width: 1024px) {
+  .github-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .github-repos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .github-dashboard-card {
+    padding: 1.2rem 1rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .github-heatmap-panel {
+    padding: 1rem 0.85rem;
+  }
+
+  .heatmap-scroll-hint {
+    display: block;
+  }
+
+  .github-repos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .repos-filter-actions {
+    width: 100%;
+  }
+
+  .repo-live-filter-btn,
+  .repo-sort-select {
+    flex: 1 1 auto;
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .github-dashboard-card {
+    padding: 1rem 0.85rem;
+    gap: 1.15rem;
+  }
+
+  .github-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .github-metric-box {
+    padding: 0.75rem 0.7rem;
+    gap: 0.55rem;
+  }
+
+  .metric-icon-badge {
+    width: 34px;
+    height: 34px;
+  }
+
+  .metric-value {
+    font-size: 1.15rem;
+  }
+
+  .metric-label {
+    font-size: 0.72rem;
+  }
+
+  .github-avatar {
+    width: 46px;
+    height: 46px;
+  }
+
+  .repo-card {
+    padding: 1rem 0.9rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .github-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}

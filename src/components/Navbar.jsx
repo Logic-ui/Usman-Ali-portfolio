@@ -15,14 +15,15 @@ export default function Navbar({ theme, toggleTheme }) {
     { name: 'Experience', href: '#experience', num: '03' },
     { name: 'Skills', href: '#skills', num: '04' },
     { name: 'Work', href: '#portfolio', num: '05' },
-    { name: 'Contact', href: '#contact', num: '06' }
+    { name: 'GitHub', href: '#github', num: '06' },
+    { name: 'Contact', href: '#contact', num: '07' }
   ];
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 30);
 
-      const sections = ['home', 'about', 'experience', 'skills', 'portfolio', 'contact'];
+      const sections = ['home', 'about', 'experience', 'skills', 'portfolio', 'github', 'contact'];
       const scrollPosition = window.scrollY + 120;
 
       for (const section of sections) {
