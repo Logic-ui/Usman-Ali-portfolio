@@ -6,7 +6,7 @@ export const fallbackGithubProfile = {
   avatar_url: 'https://avatars.githubusercontent.com/u/191440140?v=4',
   html_url: 'https://github.com/Logic-ui',
   location: 'Islamabad',
-  bio: 'I am a Full-Stack Web Developer with a strong focus on building interactive and data-driven applications. My expertise lies in developing end-to-end solutions',
+  // bio: 'I am a Full-Stack Web Developer with a strong focus on building interactive and data-driven applications. My expertise lies in developing end-to-end solutions',
   public_repos: 24,
   followers: 2,
   following: 3,
